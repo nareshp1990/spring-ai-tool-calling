@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: spring-ai-tool-calling
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:your-openai-api-key-here}
+      base-url: http://localhost:12434/engines
+      chat:
+        options:
+          model: ai/llama3.2:latest
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: mistral:latest   # run: ollama pull mistral:latest
+
+# Log levels are configured in logback-spring.xml
+# File output → logs/spring-ai-tool-calling.log       (all INFO+)
+# Tool output → logs/spring-ai-tool-calling-tools.log (TOOL marker only)
